@@ -8,7 +8,7 @@
 // use `apply plugin` to apply the plugin.
 //
 plugins {
-    id 'com.zeroc.gradle.ice-builder.slice' version '1.4.7' apply false
+    id 'com.zeroc.gradle.ice-builder.slice' version '1.5.2' apply false
 }
 
 subprojects {
@@ -56,5 +56,5 @@ subprojects {
 }
 
 wrapper {
-    gradleVersion = "4.10.2"
+    gradleVersion = "8.14.8"
 }
