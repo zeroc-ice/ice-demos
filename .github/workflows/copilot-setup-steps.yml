@@ -23,10 +23,6 @@ jobs:
     # fallback (a `runs-on` array is AND-matched, not OR), so we pin the
     # custom runner directly.
     runs-on: linux-latest-copilot
-    # Copilot always runs this file from main, but checks out the branch it
-    # works on, which may lack our actions or have older ones. So the steps
-    # take our actions from main rather than from the checkout through `./`,
-    # unless what they install must match the checkout.
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,7 +33,7 @@ jobs:
           dotnet-version: 8.x
 
       - name: Setup Node.js
-        uses: zeroc-ice/ice-demos/.github/actions/setup-node@main
+        uses: ./.github/actions/setup-node
 
       - name: Setup Java
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
@@ -48,12 +44,12 @@ jobs:
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 
-      # The Ice nightly must match the checkout. A release branch installs it
-      # with its own install-ice action, whose default channel is the branch's
-      # Ice version.
+      # Copilot runs this file from main on any branch's checkout. A release
+      # branch installs the nightly of its own Ice version through its
+      # install-ice action, whose default channel is that version.
       - name: Install Nightly Ice Builds
         if: hashFiles('.github/actions/install-ice/action.yml') == ''
-        uses: zeroc-ice/ice-demos/.github/actions/install-nightly-ice@main
+        uses: ./.github/actions/install-nightly-ice
 
       - name: Install Nightly Ice Builds for the Release Branch
         if: hashFiles('.github/actions/install-ice/action.yml') != ''
