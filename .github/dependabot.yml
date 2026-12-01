@@ -181,7 +181,7 @@ updates:
       dotnet:
         patterns: ["*"]
 
-  # 3.7 is in maintenance, so only its GitHub Actions are kept up to date.
+  # 3.7 is in maintenance, so its npm, Gradle, and NuGet updates ignore major versions, as on 3.8.
   - package-ecosystem: "github-actions"
     # Two entries are required: "/" is the special value that scans
     # .github/workflows (plus any root action.yml); "/.github/actions/*"
@@ -198,3 +198,56 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/js"
+      - "/typescript/browser"
+      - "/typescript/nodejs"
+    target-branch: "3.7"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      js:
+        patterns: ["*"]
+
+  - package-ecosystem: "gradle"
+    # Each directory is a separate Gradle build with its own wrapper.
+    directories:
+      - "/java"
+      - "/java/android"
+      - "/java/Manual/printer"
+      - "/java-compat"
+      - "/java-compat/android"
+      - "/java-compat/Manual/printer"
+    target-branch: "3.7"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      java:
+        patterns: ["*"]
+
+  - package-ecosystem: "nuget"
+    directories:
+      - "/csharp/**/*"
+    target-branch: "3.7"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      dotnet:
+        patterns: ["*"]
