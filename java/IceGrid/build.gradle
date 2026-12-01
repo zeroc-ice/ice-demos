@@ -24,7 +24,7 @@ def demoIceGridProject(name) {
             runtimeOnly "com.zeroc:icessl:${project.iceArtifactVersion}"
             implementation "com.zeroc:icegrid:${project.iceArtifactVersion}"
             runtimeOnly "com.zeroc:icelocatordiscovery:${project.iceArtifactVersion}"
-            runtimeOnly "org.apache.commons:commons-compress:1.14"
+            runtimeOnly "org.apache.commons:commons-compress:1.28.0"
         }
 
         task makeDbDirs {
