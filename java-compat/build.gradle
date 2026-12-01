@@ -19,5 +19,5 @@ apply from: "$rootProject.projectDir/Manual/build.gradle"
 // Used to build the gradle wrapper to automatically download and install gradle.
 //
 wrapper {
-    gradleVersion = "4.10.2"
+    gradleVersion = "8.14.8"
 }
