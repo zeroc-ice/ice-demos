@@ -1,9 +1,9 @@
 This demo shows how to create an [IceBox] service.
 
-To run the demo, first start the IceBox server, rolling the .NET 8 `iceboxnet` host forward to the .NET 10 runtime that the service targets:
+To run the demo, first start the IceBox server:
 
 ```shell
-dotnet --roll-forward LatestMajor iceboxnet.dll --Ice.Config=config.icebox
+dotnet iceboxnet.dll --Ice.Config=config.icebox
 ```
 
 In a separate window, start the client:

@@ -55,9 +55,6 @@
          </server-instance>
 
          <icebox id="IceBox" activation="on-demand" exe="dotnet">
-            <!-- Run the .NET 8 iceboxnet host on the .NET 10 runtime that the service targets. -->
-            <option>--roll-forward</option>
-            <option>LatestMajor</option>
             <option>iceboxnet.dll</option>
             <description>A sample IceBox server</description>
             <properties>

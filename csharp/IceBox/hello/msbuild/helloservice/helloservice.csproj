@@ -25,8 +25,7 @@
         <SliceCompile Include="../../Hello.ice" />
         <PackageReference Include="zeroc.ice.net" Version="$(IceVersion)" />
         <PackageReference Include="zeroc.icebuilder.msbuild" Version="5.0.9" />
-        <!-- The Ice 3.7 package ships iceboxnet for net8.0 only. -->
-        <IceBoxNet Include="$(IceHome)/tools/net8.0/*" />
+        <IceBoxNet Include="$(IceHome)/tools/$(AppTargetFramework)/*" />
         <Compile Update="generated\Hello.cs">
           <SliceCompileSource>..\..\..\Hello.ice</SliceCompileSource>
         </Compile>
