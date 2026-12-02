@@ -33,7 +33,7 @@ All images include the following development tools:
 - Python 3
 - Ruby
 - PHP
-- Ice 3.7.11 nightly (all runtime and development packages)
+- Ice 3.7.12 nightly (all runtime and development packages)
 
 ## Quick Start
 

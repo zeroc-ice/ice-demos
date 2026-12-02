@@ -191,7 +191,7 @@ def configure_js(channel: str) -> None:
 def configure_swift(channel: str) -> None:
     """Configure Swift Package.swift and Xcode project files to use nightly repository."""
     # Pattern to match the ice-spm package dependency (stable release)
-    # Matches: .package(url: "https://github.com/zeroc-ice/ice-spm.git", from: "3.7.11")
+    # Matches: .package(url: "https://github.com/zeroc-ice/ice-spm.git", from: "3.7.12")
     url_pattern = re.compile(
         r'\.package\(url:\s*"https://github\.com/zeroc-ice/ice-spm\.git",\s*from:\s*"[^"]+"\)'
     )
@@ -384,7 +384,7 @@ def parse_args() -> argparse.Namespace:
 Examples:
   %(prog)s                             # Configure all languages
   %(prog)s --channel 3.7               # Use 3.7 nightly channel
-  %(prog)s --cpp-version 3.7.11        # Use specific C++ package version
+  %(prog)s --cpp-version 3.7.12        # Use specific C++ package version
   %(prog)s --reset                     # Reset all nightly changes
   %(prog)s --github-env "$GITHUB_ENV"  # CI mode
 """,

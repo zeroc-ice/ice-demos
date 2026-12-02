@@ -13,7 +13,7 @@ let package = Package(
         .executable(name: "Subscriber", targets: ["Subscriber"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/zeroc-ice/ice-spm.git", from: "3.7.11"),
+        .package(url: "https://github.com/zeroc-ice/ice-spm.git", from: "3.7.12"),
         .package(url: "https://github.com/mxcl/PromiseKit.git", from: "6.22.1"),
     ],
     targets: [

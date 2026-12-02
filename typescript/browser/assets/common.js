@@ -72,9 +72,9 @@ $("#viewSource").click(() =>
 if(document.location.protocol === "file:")
 {
     const setupDialog = "<div id=\"setup-modal\" class=\"reveal-modal\" data-reveal>" +
-          "<p>The Ice for JavaScript demos require a web server. Please refer to the Sample Programs page from the " +
-          "Ice for JavaScript <a href=\"https://archive.zeroc.com/rel/ice-releases/ice-3-7/ice-3-7-10-release-notes\">" +
-          " release notes</a> for instructions on how to run the web server included with your distribution.</p></div>";
+          "<p>The Ice for JavaScript demos require a web server. Please refer to the " +
+          "<a href=\"https://github.com/zeroc-ice/ice-demos/blob/3.7/typescript/browser/README.md\">README</a> " +
+          "for instructions on how to run the web server included with your distribution.</p></div>";
 
     $("body").append(setupDialog);
     $("#setup-modal").foundation({
@@ -101,8 +101,8 @@ function checkGenerated(files)
 {
     const dialog = "<div id=\"build-required-modal\" class=\"reveal-modal\" data-reveal>" +
           "<p>Couldn't find generated file `%FILENAME%'. This is expected if you didn't build the JavaScript demos. " +
-          "Please refer to the Sample Programs page from the Ice for JavaScript " +
-          "<a href=\"https://archive.zeroc.com/rel/ice-releases/ice-3-7/ice-3-7-10-release-notes\">release notes</a> " +
+          "Please refer to the " +
+          "<a href=\"https://github.com/zeroc-ice/ice-demos/blob/3.7/typescript/browser/README.md\">README</a> " +
           "for instructions on how to build the demos.</p>" +
           "</div>";
 
