@@ -96,7 +96,7 @@ def demoIceBoxServer() {
     dependencies {
         iceboxserver "com.zeroc:ice-compat:${project.iceArtifactVersion}"
         iceboxserver "com.zeroc:icebox-compat:${project.iceArtifactVersion}"
-        iceboxserver "org.apache.commons:commons-compress:1.14"
+        iceboxserver "org.apache.commons:commons-compress:1.28.0"
     }
 
     // Create a jar for the client & server which includes everything in the demo.

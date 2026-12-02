@@ -23,7 +23,7 @@ def demoIceGridProject(name) {
             implementation "com.zeroc:ice-compat:${project.iceArtifactVersion}"
             implementation "com.zeroc:icegrid-compat:${project.iceArtifactVersion}"
             implementation "com.zeroc:icelocatordiscovery-compat:${project.iceArtifactVersion}"
-            runtimeOnly "org.apache.commons:commons-compress:1.14"
+            runtimeOnly "org.apache.commons:commons-compress:1.28.0"
         }
 
         task makeDbDirs {
