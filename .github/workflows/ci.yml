@@ -15,10 +15,10 @@ concurrency:
 
 env:
   CHANNEL: "3.7"
-  ICE_VERSION: "3.7.11"
+  ICE_VERSION: "3.7.12"
   # The Windows MSI installs into C:\Program Files\ZeroC\Ice-<suffix>, where the suffix is the
   # version the MSI carries. The nightly MSI carries the version 3.7 is developing towards.
-  STABLE_MSI_SUFFIX: "3.7.11"
+  STABLE_MSI_SUFFIX: "3.7.12"
   NIGHTLY_MSI_SUFFIX: "3.7.12"
 
 jobs:

@@ -48,7 +48,7 @@ Then activate the nightly environment and build:
 
 ```shell
 .\scripts\nightly-env.ps1
-gradlew build -PdevRepo="$env:MAVEN_REPO" -PiceArtifactVersion="3.7.11+"
+gradlew build -PdevRepo="$env:MAVEN_REPO" -PiceArtifactVersion="3.7.12+"
 ```
 
 To reset back to the release packages:
@@ -87,7 +87,7 @@ Then activate the nightly environment and build:
 
 ```shell
 source scripts/nightly-env.sh
-./gradlew build -PdevRepo="$MAVEN_REPO" -PiceArtifactVersion="3.7.11+"
+./gradlew build -PdevRepo="$MAVEN_REPO" -PiceArtifactVersion="3.7.12+"
 ```
 
 To reset back to the release packages:

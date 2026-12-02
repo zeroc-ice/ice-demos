@@ -1,6 +1,6 @@
 {
   "name": "ice-demos",
-  "version": "3.7.11",
+  "version": "3.7.12",
   "description": "Sample programs for Ice (Internet Communications Engine)",
   "author": "ZeroC, Inc.",
   "homepage": "https://zeroc.com",
@@ -12,8 +12,8 @@
     "run": "gulp run"
   },
   "dependencies": {
-    "ice": "3.7.110",
-    "slice2js": "3.7.110"
+    "ice": "3.7.120",
+    "slice2js": "3.7.120"
   },
   "devDependencies": {
     "gulp": "^5.0.0",

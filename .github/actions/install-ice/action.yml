@@ -11,7 +11,7 @@ inputs:
     required: false
     default: "stable"
   version:
-    description: "Specific Ice version to install (e.g., 3.7.11)"
+    description: "Specific Ice version to install (e.g., 3.7.12)"
     required: false
     default: ""
 
