@@ -13,6 +13,9 @@ if(NOT EXISTS "${ICE_PDB_SOURCE_DIR}")
   message(FATAL_ERROR "ICE_PDB_SOURCE_DIR does not exist: ${ICE_PDB_SOURCE_DIR}")
 endif()
 
+# Targets that share an output directory run this script in parallel, so they take turns copying into it.
+file(LOCK "${TARGET_DIR}" DIRECTORY)
+
 foreach(_dll_path IN LISTS RUNTIME_DLLS)
   if(NOT _dll_path)
     continue()
