@@ -20,8 +20,7 @@ demo.
 
 Follow these steps to install the demo:
 
-1) Install the Ice extension and run-time files as described in the
-   [manual][2]. Restart the Web server if necessary.
+1) Install Ice for PHP. Restart the Web server if necessary.
 
 2) Compile all the demo Slice files (see [php/README.md](../../README.md)),
    or compile just this demo's Slice file with `slice2php`:
@@ -52,4 +51,3 @@ Web server, you will need to modify the router's endpoint in
 host, modify the endpoint in `Session.php`.
 
 [1]: https://archive.zeroc.com/ice/3.7/language-mappings/php-mapping/client-side-slice-to-php-mapping/application-notes-for-php
-[2]: https://docs.zeroc.com/ice/3.7/releases/ice-3-7-12/release-notes
