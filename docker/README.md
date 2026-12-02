@@ -28,7 +28,7 @@ This directory contains Docker configurations for testing Ice 3.7 nightly packag
 All images include the following development tools:
 
 - Node.js 22.x LTS
-- .NET SDK 10.0 with .NET 8.0 runtime
+- .NET SDK 10.0
 - Java (OpenJDK)
 - Python 3
 - Ruby
