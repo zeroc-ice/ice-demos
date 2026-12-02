@@ -5,7 +5,11 @@
 .gitignore export-ignore
 .gitattributes export-ignore
 
-# Set line endings: CRLF for Windows scripts, LF for Unix scripts
-*.bat text eol=crlf
+# Windows scripts are stored with CRLF and checked out unchanged. "text eol=crlf" would store them with LF, but
+# Dependabot commits Gradle wrapper updates through the GitHub API, which skips that conversion, so the CRLF files it
+# commits would show as modified in every checkout.
+*.bat -text
+
+# Unix scripts use LF
 *.sh text eol=lf
 **/gradlew eol=lf
