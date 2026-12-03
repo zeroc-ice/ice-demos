@@ -48,8 +48,16 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
           # The stable and nightly jobs on each OS share this cache, since they resolve the same dependencies apart from Ice.
-          cache: "gradle"
+          key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
@@ -148,7 +156,7 @@ jobs:
         shell: bash
         run: |
           ./gradlew build -PdevRepo="${MAVEN_REPO}" -PiceHome="${ICE_HOME}" -PiceArtifactVersion="${ICE_VERSION}+"
-          # Stop the Gradle daemon so it releases its locks under ~/.gradle/caches before setup-java saves them.
+          # Stop the Gradle daemon so it releases its locks under ~/.gradle/caches before actions/cache saves them.
           ./gradlew --stop
 
       - name: Build JavaScript Demos
