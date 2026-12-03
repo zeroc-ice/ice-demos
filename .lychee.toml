@@ -18,8 +18,7 @@ user_agent = "Mozilla/5.0 (compatible; lychee/0.15; +https://github.com/lycheeve
 
 # Exclude patterns
 exclude = [
-    # Localhost and local files
-    "^file://",
+    # Localhost
     "^https?://localhost",
     "^https?://127\\.0\\.0\\.1",
     # Example domains

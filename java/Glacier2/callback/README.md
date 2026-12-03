@@ -60,5 +60,5 @@ Finally, in a separate terminal, start the client application:
 
 [Application plugin]: https://docs.gradle.org/current/userguide/application_plugin.html
 
-[1]: ../callback
-[2]: ../bidir
+[1]: ../../Ice/callback
+[2]: ../../Ice/bidir
