@@ -72,10 +72,6 @@ Demos in this directory:
   Shows how to access a server's PropertiesAdmin facet in order to retrieve and modify its configuration properties,
   and how the server can receive notifications whenever its properties are changed.
 
-- [serialize](./serialize)
-
-  This demo illustrates how to transfer serializable .NET objects with Ice.
-
 - [session](./session)
 
   This demo shows how to use sessions to clean up client-specific resources in a server after the client shuts down or
