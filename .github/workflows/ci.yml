@@ -224,6 +224,7 @@ jobs:
             java/**/android*/**/*.gradle*
             java/**/android*/**/gradle-wrapper.properties
             java/**/android*/**/libs.versions.toml
+            java/build-logic/**/*.gradle*
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice
