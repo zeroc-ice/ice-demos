@@ -48,12 +48,15 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
-          cache: "gradle"
-          # Each Gradle job hashes its own set of files, so jobs on the same OS get separate caches.
-          cache-dependency-path: |
-            java/**/*.gradle*
-            java/**/gradle-wrapper.properties
-            !java/**/android*/**
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('java/**/*.gradle*', 'java/**/gradle-wrapper.properties', 'java/**/libs.versions.toml') }}
+          restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice
@@ -138,7 +141,7 @@ jobs:
             Pop-Location
           }
 
-          # Stop the Gradle daemon so it releases its locks under ~/.gradle/caches before setup-java saves them.
+          # Stop the Gradle daemon so it releases its locks under ~/.gradle/caches before actions/cache saves them.
           & ./Ice/greeter/gradlew --stop
 
       - name: Build JavaScript Demos
@@ -218,13 +221,15 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
-          cache: "gradle"
-          # Each Gradle job hashes its own set of files, so jobs on the same OS get separate caches.
-          cache-dependency-path: |
-            java/**/android*/**/*.gradle*
-            java/**/android*/**/gradle-wrapper.properties
-            java/**/android*/**/libs.versions.toml
-            java/build-logic/**/*.gradle*
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('java/**/*.gradle*', 'java/**/gradle-wrapper.properties', 'java/**/libs.versions.toml') }}
+          restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice

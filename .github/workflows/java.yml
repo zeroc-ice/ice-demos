@@ -23,13 +23,15 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
-          cache: "gradle"
-          # Each Gradle job hashes its own set of files, so jobs on the same OS get separate caches.
-          cache-dependency-path: |
-            java/**/*.gradle*
-            java/**/gradle-wrapper.properties
-            java/**/libs.versions.toml
-            java/config/rewrite.yml
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('java/**/*.gradle*', 'java/**/gradle-wrapper.properties', 'java/**/libs.versions.toml') }}
+          restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
 
       - name: Run rewrite linter
         timeout-minutes: 20
