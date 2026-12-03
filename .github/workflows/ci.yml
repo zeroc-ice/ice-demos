@@ -48,6 +48,7 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
+          # The stable and nightly jobs on each OS share this cache, since they resolve the same dependencies apart from Ice.
           cache: "gradle"
 
       - name: Setup MSBuild
