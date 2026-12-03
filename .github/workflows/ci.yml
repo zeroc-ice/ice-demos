@@ -49,13 +49,25 @@ jobs:
           distribution: "oracle"
           java-version: "17"
 
+      # The stable and nightly jobs on each OS share this cache, since they resolve the same dependencies apart from Ice.
+      # Pull requests only restore it, since a cache saved by a pull request is visible to that pull request alone.
       - name: Cache Gradle dependencies
+        if: github.event_name != 'pull_request'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          # The stable and nightly jobs on each OS share this cache, since they resolve the same dependencies apart from Ice.
+          key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
+
+      - name: Restore Gradle dependencies
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
           key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
 
