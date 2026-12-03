@@ -19,19 +19,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Java
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
-        with:
-          distribution: "oracle"
-          java-version: "17"
-
-      - name: Cache Gradle dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('java/**/*.gradle*', 'java/**/gradle-wrapper.properties', 'java/**/libs.versions.toml') }}
-          restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
+        uses: ./.github/actions/setup-java
 
       - name: Run rewrite linter
         timeout-minutes: 20

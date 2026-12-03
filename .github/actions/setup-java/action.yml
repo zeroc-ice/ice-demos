@@ -1,0 +1,32 @@
+name: Setup Java
+description: Setup Oracle Java 17 and cache Gradle dependencies for Ice demos
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Java
+      uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      with:
+        distribution: "oracle"
+        java-version: "17"
+
+    # Each job keeps its own cache. Pull requests only restore it, since a cache saved by a pull request is visible to that pull request alone.
+    - name: Cache Gradle dependencies
+      if: github.event_name != 'pull_request'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('java/**/*.gradle*', 'java/**/gradle-wrapper.properties', 'java/**/libs.versions.toml') }}
+        restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
+
+    - name: Restore Gradle dependencies
+      if: github.event_name == 'pull_request'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: gradle-${{ github.job }}-${{ runner.os }}-${{ hashFiles('java/**/*.gradle*', 'java/**/gradle-wrapper.properties', 'java/**/libs.versions.toml') }}
+        restore-keys: gradle-${{ github.job }}-${{ runner.os }}-
