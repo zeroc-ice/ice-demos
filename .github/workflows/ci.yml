@@ -48,6 +48,7 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
+          cache: "gradle"
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice
@@ -209,6 +210,7 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
+          cache: "gradle"
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice

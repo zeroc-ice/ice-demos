@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: "oracle"
           java-version: "17"
+          cache: "gradle"
 
       - name: Run rewrite linter
         timeout-minutes: 20
