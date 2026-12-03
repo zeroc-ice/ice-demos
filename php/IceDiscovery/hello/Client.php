@@ -29,7 +29,7 @@ $initData->properties->setProperty("IceDiscovery.Interface", "127.0.0.1");
 $communicator = Ice\initialize($initData);
 
 //
-// Change this to true if SSL is configured for the PHP extension.
+// Change this to true if SSL is configured for the Ice extension for PHP.
 //
 $have_ssl = false;
 

@@ -40,10 +40,9 @@ the README.md file in each demo directory for the exact usage instructions.
 
 Some demos require Ice services such as IceGrid and IceStorm that are not included in the `zeroc.ice.net` NuGet package.
 To run these demos, the simplest approach is to install the Ice binary distribution for your platform and add its
-bin directory to your PATH. Please refer to the [Release Notes] for additional information.
+bin directory to your PATH.
 
 [Ice manual]: https://archive.zeroc.com/ice/3.7/introduction
-[Release Notes]: https://docs.zeroc.com/ice/3.7/releases/ice-3-7-12/release-notes
 
 ## Using nightly builds
 

@@ -22,7 +22,7 @@ require_once 'Hello.php';
 $communicator = Ice\initialize();
 
 //
-// Change this to true if SSL is configured for the PHP extension.
+// Change this to true if SSL is configured for the Ice extension for PHP.
 //
 $have_ssl = false;
 
