@@ -1,0 +1,44 @@
+# Lychee link checker configuration
+# https://lychee.cli.rs/
+
+# Maximum number of concurrent requests
+max_concurrency = 32
+
+# Minimum interval between requests to the same host
+host_request_interval = "150ms"
+
+# Timeout for each request in seconds
+timeout = 60
+
+# Number of retries for failed requests
+max_retries = 3
+
+# User agent string
+user_agent = "Mozilla/5.0 (compatible; lychee/0.15; +https://github.com/lycheeverse/lychee)"
+
+# Exclude patterns
+exclude = [
+    # Localhost
+    "^https?://localhost",
+    "^https?://127\\.0\\.0\\.1",
+    # Example domains
+    "^https?://example\\.com",
+    # Mail links
+    "^mailto:",
+    # GitHub edit/blame links (may require auth)
+    "github\\.com/.*/edit/",
+    "github\\.com/.*/blame/",
+    # npm returns 403 to bots
+    "^https?://www\\.npmjs\\.com",
+]
+
+# GitHub's blob pages intermittently return 503 to CI runners, so check the raw file instead
+remap = [
+    "^https://github\\.com/([^/]+/[^/]+)/blob/(.+)$ https://raw.githubusercontent.com/$1/$2",
+]
+
+# Accept these status codes as valid
+accept = [200, 204, 206, 301, 308]
+
+# Include fragments (anchors) in checks
+include_fragments = "anchor-only"
