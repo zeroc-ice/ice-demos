@@ -44,10 +44,7 @@ jobs:
         uses: ./.github/actions/setup-node
 
       - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: "oracle"
-          java-version: "17"
+        uses: ./.github/actions/setup-java
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice
@@ -132,6 +129,9 @@ jobs:
             Pop-Location
           }
 
+          # Stop the Gradle daemon so it releases its locks under ~/.gradle/caches before actions/cache saves them.
+          & ./Ice/greeter/gradlew --stop
+
       - name: Build JavaScript Demos
         timeout-minutes: 20
         working-directory: js
@@ -205,10 +205,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: "oracle"
-          java-version: "17"
+        uses: ./.github/actions/setup-java
 
       - name: Install Nightly Ice Builds
         uses: ./.github/actions/install-nightly-ice
